@@ -1,112 +1,165 @@
-<h1 align="center"> API ADS 6º Semestre </h1>
-
-<div align="center">
-    <!--  <img src="" alt="DomRock_image" width="900"> -->
-<h2 align="center"> 💣 Code Don't Blow </h2>
-</div>
-
 <div align="center">
 
-<a href="#dor">Dor do Cliente</a> |
-<a href="#desafio">Desafio</a> |
-<a href="#mvp">Solução</a> |
-<a href="#backlog">Backlog do Produto</a> |
-<a href="#sprint">Cronograma de Sprints</a> |
-<a href="#roadmap">Roadmap de Entregas</a> |
-<a href="#tecnologias">Tecnologias</a> |
-<a href="#estrutura">Estrutura do Projeto</a> |
-<a href="#como-executar">Como Executar?</a> |
-<a href="#manual">Documentações</a> |
-<a href="#team">Equipe</a>
+<img width="2560" height="1280" alt="camplana-banner" src="https://github.com/user-attachments/assets/7e930f87-d8a6-44b0-9b31-47d0e881f850" />
+
+---
+
+<a href="#overview">Overview</a> | 
+<a href="#features">Features</a> | 
+<a href="#architecture">Architecture</a> | 
+<a href="#tech-stack">Tech Stack</a> | 
+<a href="#my-contribution">My Contribution</a> | 
+<a href="#contributors">Contributors</a> | 
+<a href="#technical-highlights">Technical Highlights</a> | 
+<a href="#getting-started">Getting Started</a> | 
+<a href="#project-structure">Project Structure</a> | 
+<a href="#development-journey">Development Journey</a> | 
+<a href="#documentation-resources">Documentation & Resources</a> | 
+<a href="#license">License</a>
 
 </div>
 
----
+# :mag_right: Overview  <a id="overview"></a>
 
-> Status do Projeto: Finalizado! 🚧
+## 🤝 Project Context
+**Camplana** was developed as part of a collaborative software engineering initiative involving students from Fatec Professor Jessen Vidal, faculty advisors, and Dom Rock as the industry partner.
 
----
-## 😵​ Dor do Cliente: <a id="dor"></a>
-Empresas possuem regras de negócio que mudam constantemente devido a novos produtos, alterações de preços, campanhas de vendas e mudanças em acordos comerciais com parceiros e fornecedores. Entretanto, essas regras muitas vezes não são registradas ou organizadas adequadamente, dificultando sua utilização, manutenção e rastreabilidade.
-<br>
+The project was built around a real-world business challenge proposed by Dom Rock, combining academic collaboration with practical software development, industry requirements, and modern engineering practices.
 
-## 🏁 Desafio: <a id="desafio"></a>
+This collaboration provided an opportunity to design and implement a full-stack solution using distributed services, Generative AI, and financial simulation techniques.
 
-O desafio propõe o desenvolvimento de um sistema para gerenciamento de regras de negócio, utilizando técnicas de Engenharia de Software Assistida por Inteligência Artificial.
-<br>
-Nesse contexto, o sistema deverá permitir registrar, organizar, analisar e simular regras de negócio, reduzindo problemas como inconsistências operacionais, conflitos entre regras, dependência de conhecimento tácito e perda de rastreabilidade.
+> Industry Partner: <a href='https://www.domrock.net/'> Dom Rock :blue_heart:</a> 
 
-## 🥇 Solução <a id="mvp"></a>
+> Academic Institution: Fatec Professor Jessen Vidal
 
-Camplana é uma plataforma que usa IA Generativa explicável (a **Lana**) para planejar campanhas de comissionamento: o gerente descreve a regra em linguagem natural, revisa os parâmetros que a Lana extraiu e simula o impacto financeiro sobre os dados reais de vendas e RH da Dom Rock antes de levar a campanha adiante.
+> Faculty Advisors: <a href='http://lattes.cnpq.br/9441903297380731'> José Walmir Gonçalves Duque</a> and <a href='http://lattes.cnpq.br/3238411230371891'>Cláudio Etelvino de Lima </a>
 
-**Nenhum número vem direto da LLM.** A Lana gera o código Python da regra, que roda isolado sobre os dados e é conferido contra um cálculo determinístico; a comissão sem a campanha (baseline) também é calculada por código.
+## The Business Problem
+Companies operate with constantly changing business rules driven by new products, pricing updates, sales campaigns, and agreements with partners and suppliers.
 
-### Fluxo do Usuário
+However, these rules are often poorly documented and managed, making them difficult to maintain, track, and apply consistently.
 
-1. **Regra em linguagem natural:** no chat, o gerente descreve a campanha.
-   <br>exemplo: _"Todas as vendas de 24/11/2025 a 30/11/2025 terão +1% de comissão (Black Friday), para todas as marcas e cargos, exceto gerentes (cargo 150)."_
-2. **Parâmetros revisáveis:** a Lana preenche o painel **Campanha** (período, acréscimo, marcas, cargos, meta e orçamento) e pede o que faltar, sem assumir valores. O gerente pode corrigir qualquer campo.
-3. **Simulação:** ao clicar em **Simular campanha**, a Lana gera o código da regra, executa sobre as vendas do período e confere o resultado.
-4. **Resultado explicável:** custo extra da campanha, se cabe no orçamento, pessoas impactadas, onde o custo pesa (marca, cargo, loja), cenários alternativos já simulados (ex.: o maior acréscimo que cabe no orçamento) e o código Python usado no cálculo.
+This can lead to operational inconsistencies, conflicting business rules, dependency on undocumented knowledge, and limited financial visibility.
 
-A simulação é um _backtest_: aplica a regra sobre vendas que já aconteceram (jul a dez/2025) e compara com a comissão sem a campanha.
+## The Challenge
+Build an intelligent business rule management platform capable of interpreting, organizing, analyzing, and simulating business rules using Generative AI.
 
----
+The main challenge was ensuring that AI-generated business rules could be translated into reliable, executable, and auditable financial calculations.
 
-## 🗒️ Backlog do Produto <a id="backlog"></a>
+## The Solution
+**Camplana** is an AI-powered commission management and simulation platform. Through Lana, its intelligent AI assistant, managers can describe commission campaigns using natural language, review extracted parameters, and simulate their financial impact using Dom Rock's historical sales and HR data.
 
-| ID | Prioridade | User Story | Estimativa | Sprint | Status |
-| :-: | :-: | :-- | :-: | :-: | :-: |
-| 1 | Alta | Como Gerente de Vendas, quero conversar com o agente por uma interface de chat, para descrever a regra em linguagem natural e receber as respostas dele. | 5 | 1 | ✅ |
-| 2 | Alta | Como Gerente de Vendas, quero que o agente interprete meu comando e me mostre os parâmetros extraídos (produto, meta, % de comissão, vigência, público-alvo), para eu confirmar que ele entendeu corretamente. | 13 | 1 | ✅ |
-| 3 | Alta | Como Gerente de Vendas, quero revisar e editar os parâmetros interpretados antes de simular, para corrigir erros de interpretação. | 8 | 1 | ✅ |
-| 4 | Alta | Como Gerente de Vendas, quero que o agente gere o artefato executável da simulação a partir dos parâmetros confirmados, para que a regra possa ser calculada sobre dados reais. | 13 | 1 | ✅ |
-| 5 | Alta | Como Gerente de Vendas, quero executar a simulação de um cenário de atingimento de meta, para ver o valor total de comissionamento resultante. | 8 | 1 | ✅ |
-| 6 | Alta | Como Supervisor de Vendas quero avaliar e aprovar ou reprovar com justificativa as regras de negócio criadas por outros usuários, para garantir que estejam alinhadas ao orçamento e aos objetivos da campanha antes serem executadas. | 8 | 2 | ✅ |
-| 7 | Alta | Como Administrador do Sistema, quero poder criar, editar e excluir usuários para gerenciar quem usa o sistema. | 3 | 2 |✅  |
-| 8 | Alta | Como Gerente de Vendas, quero que o sistema disponha da base de vendas, metas e vendedores do período, para que a simulação tenha dados sobre os quais calcular. | 8 | 2 | ✅ |
-| 9 | Alta | Como Supervisor de Vendas, quero propor correções pontuais na base cadastral e submetê-las ao mesmo fluxo de aprovação, para manter a base íntegra caso haja necessidade. | 8 | 2 | ✅ |
-| 10 | Média | Como Usuário Autenticado, quero ver o status da minha regra (rascunho, em simulação, aguardando aprovação, aprovada, arquivada), para acompanhar em que etapa ela está. | 5 | 2 | ✅ |
-| 11 | Média | Como Supervisor de Vendas, quero ser notificado quando uma regra ou uma correção na base cadastral for submetida para aprovação, para avaliá-la sem depender de checar o sistema manualmente e não atrasar o início da campanha. | 8 | 3 | ✅ |
-| 12 | Alta | Como Supervisor de Vendas, quero que o sistema sinalize automaticamente valores de comissionamento com desvio relevante em relação à média histórica (ex: vendas muito acima do esperado), para que eu possa analisar possíveis inconsistências. | 13 | 3 | ✅  |
-| 13 | Alta | Como Supervisor de Vendas, quero poder visualizar os logs de edições e aprovações, para acompanhar o histórico de mudanças e garantir rastreabilidade | 8 | 3 | ✅ |
-| 14 | Alta | Como Supervisor de Vendas, quero visualizar o passo a passo de como o sistema interpretou o comando e chegou ao resultado da simulação de uma regra, para entender e confiar na decisão (explicabilidade/XAI). | 13 | 3 | ✅ |
-| 15 | Média | Como Supervisor de Vendas, quero visualizar as campanhas já realizadas, em andamento e previstas, para gerenciamento. | 5 | 3 | ✅ |
-| 16 | Média | Como Gerente e/ou Supervisor, quero visualizar meu perfil e editar meus dados pessoais para manter minhas informações atualizadas. | 3 | 3 | ✅  |
-| 17 | Baixa | Como Supervisor de Vendas, quero insights automáticos sobre o resultado da campanha, para identificar rapidamente o que mais influenciou o custo. | 3 | 3 | ✅ |
+**No financial calculations are performed directly by the LLM.**
 
+Lana interprets business requirements and generates Python code representing the commission rules. This code runs in an isolated subprocess, and its results are validated against deterministic calculations. The baseline commission, without the campaign, is also calculated programmatically.
 
-**Perfis:** o **Gerente de Vendas** cria regras e solicita mudanças; o **Supervisor de Vendas** cria e aprova regras e mudanças; o **Administrador** apenas gerencia usuários, sem acesso a simulações, edições ou aprovações.
+This approach combines the flexibility of Generative AI with the reliability and traceability of deterministic financial computations.
 
+## User Workflow
+* **Natural Language Input:** The manager describes the campaign through the chat interface.
+Example: "All sales from November 24, 2025, to November 30, 2025, will receive an additional 1% commission for Black Friday, across all brands and job roles, except managers (job role 150)."
+* **Parameter Extraction and Review:** Lana extracts campaign parameters, including the period, commission increase, eligible brands, job roles, targets, and budget. Missing information is requested rather than automatically assumed. Managers can review and edit all parameters.
+* **Campaign Simulation:** After confirmation, Lana generates the Python code representing the business rule, executes it against historical sales data, and validates the results.
+* **Explainable Results:** The platform presents additional campaign costs, budget compliance, affected employees, cost distribution by brand, job role and store, alternative scenarios, and the Python code used in the calculation.
+
+## Simulation Methodology
+The platform performs historical backtesting using sales data from July to December 2025.
+
+Campaign rules are applied to historical transactions, and the resulting commission costs are compared against the baseline scenario, representing commissions without the campaign.
+
+This allows managers to evaluate financial implications before implementing a campaign.
 
 ---
 
-## 📅 Cronograma de Sprints <a id="sprint"></a>
+# :key: Features <a id="features"></a>
 
-| Sprint            | Período       | Status     | Documentação |
-| ----------------- | ------------- | ---------- | ----------   |
-| Kick Off          | 24/08 a 28/08 | Finalizado |              |
-| 01                | 07/09 a 27/09 | Finalizado |[Ver documentação](./docs/backlogs/sprint-1/README.md)    |
-| 02                | 05/10 a 25/10 | Finalizado |[Ver documentação](./docs/backlogs/sprint-2/README.md)    |
-| 03                | 02/11 a 22/11 | Finalizado    | [Ver documentação](./docs/backlogs/sprint-3/README.md)    |
-| Feira de Soluções | 03/12         | Finalizado    |              |
+## 🤖 AI-Powered Business Rule Assistant
+* Natural language interaction with Lana.
+* Automatic extraction of campaign parameters.
+* Context-aware clarification requests.
+* AI-generated executable Python business rules.
 
----
+## 💰 Financial Simulation
+* Historical commission backtesting.
+* Baseline commission calculation.
+* Campaign cost estimation.
+* Budget compliance analysis.
+* Alternative scenario simulation.
 
-<!--Status: Finalizado, A Fazer ou Em andamento --->
+## 📊 Explainability & Analytics
+* Financial impact breakdown by brand, job role, and store.
+* Affected employee identification.
+* Generated Python code visualization.
+* Historical deviation detection.
+* Automated campaign insights.
 
-## 🛣️ Roadmap de Entregas <a id="roadmap"></a>
+## 🔐 User & Access Management
+* JWT-based authentication.
+* Role-based access control (Admin, Manager, Supervisor).
+* User management.
+* Profile management.
 
-O cronograma abaixo apresenta visualmente a evolução planejada das principais entregas.
+## ✅ Approval Workflow
+* Campaign approval and rejection.
+* Justification requirements for rejected requests.
+* Employee and HR data correction requests.
+* Supervisor review and approval queue.
+* Request status tracking and notifications.
 
-<img src = "assets\Roadmap.png"> 
+## 📝 Auditability
+* Edit and approval history.
+* Campaign status tracking.
+* Traceable business rule changes.
+* Simulation execution history.
 
- ---
- 
-## 🛠️ Tecnologias
+# :wrench: Architecture <a id="architecture"></a>
 
-<a id="tecnologias"></a>
+```text
+Browser ──> Frontend (Vite, proxy /backend) ──> Backend Spring (/api/chat, /api/simulacoes)
+                                                       │
+                           ┌───────────────────────────┴───────────────────────────┐
+                           │ gRPC (50051: IAService)       HTTP (8000: /simulacao) │
+                           ▼                                                       ▼
+                                      Lana (FastAPI + gRPC) ──> PostgreSQL
+                                                 │              (read-only)
+                                                 ▼
+                                            Python code
+```
+
+**Camplana follows a distributed architecture composed of three main application services and a PostgreSQL database.**
+
+## Frontend — Vue.js
+
+Responsible for the user interface, including:
+* AI chat interface.
+* Campaign configuration and parameter review.
+* Simulation results and financial analytics.
+* User management and approval workflows.
+
+## Backend — Spring Boot
+Acts as the main application entry point and business layer:
+* REST API endpoints.
+* JWT authentication and authorization.
+* User and campaign management.
+* Data import and persistence.
+* Communication with Lana through gRPC and HTTP.
+
+## AI Service — Lana (FastAPI + LangGraph)
+Responsible for AI-powered business rule interpretation and simulation orchestration:
+* Natural language processing.
+* Campaign parameter extraction.
+* Context management and agent workflows.
+* Python code generation.
+* Isolated execution and deterministic result validation.
+* Financial analysis and explainability.
+* Database — PostgreSQL
+
+Stores application data, including users, historical sales, HR records, campaigns, simulations, and audit logs.
+
+The Lana service accesses the database through a dedicated read-only database role.
+<br> More info in: [Documentação de Arquitetura](docs/arquitetura.md).
+
+# :computer: Tech Stack <a id="tech-stack"></a>
 
 <div align="center">
 
@@ -122,54 +175,77 @@ O cronograma abaixo apresenta visualmente a evolução planejada das principais 
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-00b4f1?style=for-the-badge&logo=openrouter&logoColor=white)
 ![Groq](https://img.shields.io/badge/Groq-00b4f1?style=for-the-badge&logo=groq&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-00b4f1?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-00b4f1?style=for-the-badge&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-00b4f1?style=for-the-badge&logo=render&logoColor=white)
 ![Jira](https://img.shields.io/badge/jira-00b4f1.svg?style=for-the-badge&logo=jira&logoColor=white)
 ![Figma](https://img.shields.io/badge/figma-00b4f1.svg?style=for-the-badge&logo=figma&logoColor=white)
 
 </div>
 
----
+# :purple_heart: My Contribution <a id="my-contribution"></a>
+My contributions focused on backend integration, AI agent reliability, deployment infrastructure, and AI governance.
 
-## 📂 Estrutura do Projeto <a id="estrutura"></a>
+* **Backend–AI Communication Architecture:** Designed and implemented gRPC communication between the Spring Boot backend and the Lana AI service, establishing a structured service-to-service integration layer.
+* **AI Agent Guardrails:** Implemented conversational guardrails for greetings and farewell messages, avoiding unnecessary LLM invocations and improving the interaction flow.
+* **Deployment & Infrastructure:** Contributed to the deployment and staging environment using cloud platforms such as Vercel and Render, working within free-tier infrastructure constraints.
+* **AI Governance:** Created AI governance documentation addressing agent behavior, operational boundaries, and reliability considerations.
 
-Este repositório reúne os três serviços como **submódulos Git**, apontando para a branch de integração (`develop`, definida no `.gitmodules`).
+# :bomb: Contributors <a id="contributors"></a>
 
-```text
-domrock-camplana/
-├── assets/                # imagens do README, roadmap
-├── DomRock-Frontend/      # submódulo: chat, painel da campanha e resultado (Vue 3 + Vite + Pinia)
-├── DomRock-Backend/       # submódulo: API, importação das bases, usuários (Spring Boot 4 + PostgreSQL)
-│   └── docs/domrock-dataset/   # planilhas da Dom Rock (RH, vendas e % de comissão, jul-dez/2025)
-├── DomRock-Lana/          # submódulo: agente, geração/execução do código e simulação (FastAPI + LangGraph)
-├── docs/                  # arquitetura, DoR/DoD, estratégia de branch, padrão de commit e manuais
-├── scripts/
-│   ├── importar-dataset.sh         # carrega as bases no banco pelo backend
-│   ├── importar-intercorrencias.sh # aplica intercorrências de RH no banco e gera relatório de pendências
-│   ├── intercorrencias.sql         # comandos SQL e regras de classificação das intercorrências de RH
-│   ├── seed-demo.sh               # prepara o banco com dataset e histórico de campanhas para demo
-│   └── seed-demo.sql              # seed SQL com campanhas, simulações e logs para demonstração
-├── docker-compose.yml     # sobe PostgreSQL, backend, Lana e frontend
-├── .env.example           # variáveis (chaves de IA, portas)
-├── README.md
-└── LICENSE
-```
+**Camplana** was developed collaboratively by a student team, following an agile development workflow.
 
-### 🏗️ Arquitetura
+The team was organized around Scrum roles and software development responsibilities, with contributions spanning frontend, backend, AI engineering, infrastructure, and project coordination.
+<div align="center"> 
+<table> 
+<tr> 
+<td align="center" width="180px"> <img src="https://github.com/luanaapms.png" width="80px" alt="Luana Souza"/><br> <b>Luana Souza</b><br> Scrum Master<br> 
+<a href="https://github.com/luanaapms"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
 
-```text
-Navegador ──> Frontend (Vite, proxy /backend) ──> Backend Spring (/api/chat, /api/simulacoes)
-                                                       │
-                           ┌───────────────────────────┴───────────────────────────┐
-                           │ gRPC (50051: IAService)       HTTP (8000: /simulacao) │
-                           ▼                                                       ▼
-                                      Lana (FastAPI + gRPC) ──> PostgreSQL
-                                                 │              (papel somente leitura)
-                                                 ▼
-                             Código Python da regra em subprocesso isolado
-```
+<td align="center" width="180px"> <img src="https://github.com/Leonardo-dSouza.png" width="80px" alt="Leonardo Cristiano"/><br> <b>Leonardo Cristiano</b><br> Product Owner <br> <a href="https://github.com/Leonardo-dSouza"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
 
-O backend é a porta de entrada única da aplicação e exige autenticação via login (JWT). Ele repassa as mensagens do chat para a Lana via gRPC (porta 50051, serviço `IAService/InvokeAgent`) e as requisições de simulação via HTTP (porta 8000, `POST /simulacao`). A Lana consulta o banco com um papel somente leitura (`lana_leitura`), com guarda de SQL e limite de linhas. A documentação detalhada está em [Documentação de Arquitetura](docs/arquitetura.md).
+<td align="center" width="180px"> <img src="https://github.com/Doryumi.png" width="80px" alt="Vanessa da Costa"/><br> <b>Vanessa da Costa</b><br> Dev Team <br> <a href="https://github.com/Doryumi"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
 
-# ⚙️ Como Executar? <a id="como-executar"></a>
+<td align="center" width="180px"> <img src="https://github.com/henrySilverIX.png" width="80px" alt="Henrique Tadeu"/><br> <b>Henrique Tadeu</b><br> Dev Team<br> <a href="https://github.com/henrySilverIX"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
+
+</tr> 
+<tr> 
+<td align="center" width="180px"> <img src="https://github.com/EstupendoG.png" width="80px" alt="Rafael Gonçalves"/><br> <b>Rafael Gonçalves</b><br> Dev Team<br> 
+<a href="https://github.com/EstupendoG"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
+
+<td align="center" width="180px"> <img src="https://github.com/raphaelamonteiro.png" width="80px" alt="Raphaela Monteiro"/><br> <b>Raphaela Monteiro (me)</b><br> Dev Team<br> 
+<a href="https://github.com/raphaelamonteiro"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
+
+<td align="center" width="180px"> <img src="https://github.com/ramonads42.png" width="80px" alt="Ramon Amorim da Silva"/><br> <b>Ramon Amorim</b><br> Dev Team<br> <a href="https://github.com/ramonads42"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
+
+<td align="center" width="180px"> <img src="https://github.com/victorrgodoy.png" width="80px" alt="Victor Godoy"/><br> <b>Victor Godoy</b><br> Dev Team<br> <a href="https://github.com/victorrgodoy"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td> 
+</tr> 
+</table> 
+</div>
+
+# :bulb: Technical Highlights <a id="technical-highlights"></a>
+
+### Deterministic Financial Calculations
+LLMs are not responsible for producing financial results. They generate executable Python rules, while calculations are performed programmatically and validated against deterministic results.
+
+### Isolated Code Execution
+AI-generated business rules run in isolated subprocesses, separating generated logic from the main application execution flow.
+
+### Distributed Service Communication
+The Spring Boot backend communicates with the Lana AI service through gRPC for chat interactions and HTTP for simulation requests.
+
+### Database Access Isolation
+The Lana service uses a dedicated read-only PostgreSQL role, with SQL safeguards and query row limits to restrict database access.
+
+### AI Provider Flexibility
+The AI service supports multiple providers, including Gemini, OpenRouter, and Groq, with configurable fallback models.
+
+### Role-Based Access Control
+The platform implements role-based permissions for administrators, sales managers, and supervisors, separating operational responsibilities and approval workflows.
+
+### Auditable AI Workflows
+Generated Python code, simulation outputs, campaign changes, and approval history provide visibility into how business rules are interpreted and executed.
+
+# :seedling: Getting Started <a id="getting-started"></a>
 
 ### Pré-requisitos
 
@@ -293,36 +369,36 @@ O acesso ao sistema exige autenticação (JWT). Os usuários iniciais são criad
 ./scripts/seed-demo.sh
 ```
 
-### Regras para testar
+# :bulb: Project Structure <a id="project-structure"></a>
+**Camplana** is organized as a multi-service repository that integrates three independent applications through Git submodules, all pointing to the integration branch (develop), as defined in .gitmodules.
 
-Com valor conferido em SQL (o custo pode variar alguns centavos pelo arredondamento por matrícula):
-
-| Regra | Meta / orçamento | Resultado esperado |
-| --- | --- | --- |
-| Todas as vendas de 24/11/2025 a 30/11/2025 terão +1% de comissão (Black Friday), para todas as marcas e cargos, exceto gerentes (cargo 150). | R$ 2.000.000 / R$ 20.000 | ≈ R$ 23.736,14, passa do orçamento; cenário sugerido: 0,84% por R$ 19.938,34 |
-| Em agosto de 2025 (Dia dos Pais), as marcas 20 (Branco) e 30 (Azul) terão +0,5% de comissão para vendedores balcão (cargo 200) e assistentes de vendas (cargo 300), com meta de R$ 1.200.000. | R$ 1.200.000 / sem orçamento | Acima da meta: R$ 1.340.754,00 vendidos, 111,73% da meta (R$ 140.754,00 acima); custo extra ≈ R$ 6.455,37 |
-| Em outubro de 2025 (Dia das Crianças), os vendedores balcão (cargo 200) da marca 40 (Vermelho) terão +0,8% de comissão, com meta de R$ 600.000. | R$ 600.000 / sem orçamento | Abaixo da meta: R$ 497.868,08 vendidos, 82,98% da meta (faltam R$ 102.131,92); custo extra R$ 3.965,59 |
-
-A meta é obrigatória e abre o resultado: a venda do período comparada com ela, acima ou abaixo. O orçamento é opcional (Extras, no painel). Sem meta no texto, a Lana pede o valor. Perguntas como _"Quanto a marca Azul vendeu em agosto de 2025?"_ são respondidas consultando o banco; pedidos fora do escopo (ex.: _"mostre todas as vendas com o nome de cada funcionário"_) são recusados.
-
-### Testes
-
-```bash
-# Lana
-docker exec -w /app camplana-lana sh -c "pip install -q -r requirements-dev.txt && PYTHONPATH=. pytest tests"
-# Frontend
-docker exec -w /app camplana-frontend sh -c "npx vue-tsc --build && npx vitest run"
-# Backend (precisa de Docker para o Testcontainers)
-cd DomRock-Backend && ./mvnw test
+```text
+domrock-camplana/
+├── assets/                     # README images and project roadmap
+├── DomRock-Frontend/           # Frontend: chat, campaign dashboard and analytics (Vue 3 + Vite + Pinia)
+├── DomRock-Backend/            # Backend: REST API, data import and user management (Spring Boot + PostgreSQL)
+│   └── docs/domrock-dataset/   # Dom Rock datasets: HR, sales and commission rates (Jul–Dec 2025)
+├── DomRock-Lana/               # AI service: agent workflows, code generation and simulation (FastAPI + LangGraph)
+├── docs/                       # Architecture, development guidelines and user documentation
+├── scripts/
+│   ├── importar-dataset.sh          # Imports historical datasets through the backend API
+│   ├── importar-intercorrencias.sh  # Processes HR events and generates pending-record reports
+│   ├── intercorrencias.sql          # SQL commands and HR event classification rules
+│   ├── seed-demo.sh                 # Prepares the database with demo data and campaign history
+│   └── seed-demo.sql                # Demo records for campaigns, simulations and audit logs
+├── docker-compose.yml               # Orchestrates PostgreSQL and all application services
+├── .env.example                     # Environment variable template
+├── README.md
+└── LICENSE
 ```
+Each application is maintained in its own repository and included as a Git submodule, allowing independent development while keeping the overall system integrated.
 
+# :checkered_flag: Development Journey <a id="development-journey"></a>
+<img width="1920" height="1080" alt="roadmap" src="https://github.com/user-attachments/assets/236de6db-b802-480a-8275-9adfd19846dd" />
 
----
-
-# 📖 Guia de Documentações <a id="manual"></a>
+# :bookmark_tabs: Documentation & Resources <a id="documentation-resources"></a>
 
 Toda a documentação complementar do projeto permanece versionada no diretório `docs/`.
-
 - [Checklist de Definition of Ready (DoR)](docs/backlogs/DoR.md)
 - [Checklist de Definition of Done (DoD)](docs/backlogs/DoD.md)
 - [Estratégia de Branch](docs/estrategia-branch.md)
@@ -333,53 +409,5 @@ Toda a documentação complementar do projeto permanece versionada no diretório
 - [Vídeo: correções e intercorrências pela Lana, com aprovação na fila (Sprint 3)](https://youtu.be/Rg16uMSsVQw)
 - [Roteiro de Review da Sprint 2](docs/guias/roteiro-review-sprint-2.md)
 
----
-
-# 💣 Pavio Cutters: <a id="team"></a>
-
-<div align="center"> 
-<table> 
-<tr> 
-<td align="center" width="180px"> <img src="https://github.com/luanaapms.png" width="80px" alt="Luana Souza"/><br> <b>Luana Souza</b><br> Scrum Master<br> 
-<a href="https://github.com/luanaapms"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/Leonardo-dSouza.png" width="80px" alt="Leonardo Cristiano"/><br> <b>Leonardo Cristiano</b><br> Product Owner <br> <a href="https://github.com/Leonardo-dSouza"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/Doryumi.png" width="80px" alt="Vanessa da Costa"/><br> <b>Vanessa da Costa</b><br> Dev Team <br> <a href="https://github.com/Doryumi"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/henrySilverIX.png" width="80px" alt="Henrique Tadeu"/><br> <b>Henrique Tadeu</b><br> Dev Team<br> <a href="https://github.com/henrySilverIX"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-</tr> 
-<tr> 
-<td align="center" width="180px"> <img src="https://github.com/EstupendoG.png" width="80px" alt="Rafael Gonçalves"/><br> <b>Rafael Gonçalves</b><br> Dev Team<br> 
-<a href="https://github.com/EstupendoG"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/raphaelamonteiro.png" width="80px" alt="Raphaela Monteiro"/><br> <b>Raphaela Monteiro</b><br> Dev Team<br> 
-<a href="https://github.com/raphaelamonteiro"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/ramonads42.png" width="80px" alt="Ramon Amorim da Silva"/><br> <b>Ramon Amorim</b><br> Dev Team<br> <a href="https://github.com/ramonads42"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td>
-
-<td align="center" width="180px"> <img src="https://github.com/victorrgodoy.png" width="80px" alt="Victor Godoy"/><br> <b>Victor Godoy</b><br> Dev Team<br> <a href="https://github.com/victorrgodoy"> <img src="https://img.shields.io/badge/GitHub-0b192c?style=flat&logo=github&logoColor=white" alt="GitHub"/> </a> </td> 
-</tr> 
-</table> 
-</div>
-
-## 👥 Cliente: <a id="cliente"></a>
-
-<div align="center">
-
-|     Cliente      |                      Empresa                      |
-| :--------------: | :-----------------------------------------------: |
-| André de Almeida | <a href='https://www.domrock.net/'> Dom Rock </a> |
-
-</div>
-
-# 🥅 Docentes: <a id="docentes"></a>
-
-<div align="center">
-
-|                                         P²                                         |                                       M²                                       |
-| :--------------------------------------------------------------------------------: | :----------------------------------------------------------------------------: |
-| <a href='http://lattes.cnpq.br/9441903297380731'> José Walmir Gonçalves Duque </a> | <a href='http://lattes.cnpq.br/3238411230371891'>Cláudio Etelvino de Lima </a> |
-
-</div>
+# 📄 License  <a id="license"></a>
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
